@@ -33,10 +33,6 @@ export function createGame(
         color: "#53644f", fontFamily: "Arial", fontSize: "13px",
       });
 
-      this.createDiscovery(150, 355, "berry", 0xb95057, "Milo found a sweet berry.");
-      this.createDiscovery(635, 150, "energy", 0xf3c654, "Warm sunlight restored Milo's energy.");
-      this.createDiscovery(645, 420, "shelter", 0x765a45, "A hollow log feels safe.");
-
       const shadow = this.add.ellipse(0, 18, 50, 19, 0x203a2e, 0.2);
       const body = this.add.circle(0, 0, 25, 0xf4eee0).setStrokeStyle(3, 0x314536);
       const leftEar = this.add.triangle(-17, -21, 0, 18, 16, 0, 16, 18, 0xd99a7b);
@@ -48,6 +44,11 @@ export function createGame(
       this.physics.add.existing(this.creature);
       const physicsBody = this.creature.body as Phaser.Physics.Arcade.Body;
       physicsBody.setCircle(25, -25, -25).setCollideWorldBounds(true);
+
+      // Collision handlers need Milo's physics body to exist first.
+      this.createDiscovery(150, 355, "berry", 0xb95057, "Milo found a sweet berry.");
+      this.createDiscovery(635, 150, "energy", 0xf3c654, "Warm sunlight restored Milo's energy.");
+      this.createDiscovery(645, 420, "shelter", 0x765a45, "A hollow log feels safe.");
 
       this.cursors = this.input.keyboard!.createCursorKeys();
       this.keys = this.input.keyboard!.addKeys("W,A,S,D") as Record<string, Phaser.Input.Keyboard.Key>;
